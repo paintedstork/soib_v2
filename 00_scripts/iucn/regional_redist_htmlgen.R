@@ -635,21 +635,59 @@
   )
   
   filter_species <- c(
-    "Great Thick-knee",
-    "Northern Lapwing",
-    "Eurasian Curlew",
-    "Bar-tailed Godwit",
-    "Dalmatian Pelican",
-    "Bearded Vulture",
-    "Cinereous Vulture",
-    "Nicobar Serpent-Eagle",
-    "Indian Spotted Eagle",
-    "Imperial Eagle",
-    "Nicobar Hooded Pitta",
-    "Plain Leaf Warbler",
-    "Arctic Warbler",
-    "White-crowned Forktail"
+    "Chinese Vivid Niltava",
+    "Large Blue Flycatcher",
+    "Kashmir Flycatcher"
+  )  
+  
+  filter_species <- c(
+    "Gadwall",
+    "Falcated Duck",
+    "Eurasian Wigeon",
+    "Tufted Duck",
+    "Blood Pheasant",
+    "Temminck's Tragopan",
+    "Grey Peacock-Pheasant",
+    "Ashy Wood-Pigeon",
+    "Andaman Cuckoo-Dove",
+    "Andaman Crake",
+    "Black-tailed Crake",
+    "Solitary Snipe",
+    "Common Greenshank",
+    "Crab-Plover",
+    "Black Stork",
+    "White Stork",
+    "Black-necked Stork",
+    "Little Bittern",
+    "Legge's Hawk-Eagle",
+    "Chinese Sparrowhawk",
+    "Western Marsh Harrier",
+    "White-tailed Eagle",
+    "Andaman Barn Owl",
+    "Stripe-breasted Woodpecker",
+    "Great Spotted Woodpecker",
+    "Oriental Hobby",
+    "Blue Pitta",
+    "Pied Triller",
+    "Indian Bushlark",
+    "Tibetan Lark",
+    "Cachar Bulbul",
+    "Great Parrotbill",
+    "Chin Hills Wren-Babbler",
+    "Brown-capped Laughingthrush",
+    "Hume's Treecreeper",
+    "Common Hill Myna",
+    "Andaman Shama",
+    "Ultramarine Flycatcher",
+    "Van Hasselt's Sunbird",
+    "Vinaceous Rosefinch",
+    "Pale Rosefinch"
   )
+  
+  filter_species <- c(
+    "Jerdon's Bushchat",
+    "Long-billed Plover",
+    "Swinhoe's Snipe")
   
   for(i in 1:nrow(species)) {
     
