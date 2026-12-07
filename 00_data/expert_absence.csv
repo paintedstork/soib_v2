@@ -1,6 +1,6 @@
 Species,Regions
 Black-breasted Parrotbill,IN-NL;IN-AS-KP;IN-AS-KM;IN-ML;IN-AS-CA;IN-AS-HA;IN-AS-KR;IN-AS-NC;IN-AS-WK;IN-AS-HO;IN-MN-UK;IN-MN-WI;IN-MN-KN;IN-MN-CD;IN-MN-CC;IN-MN-EI;IN-MN-JI;IN-MN-KK;IN-MN-KM;IN-MN-NO;IN-MN-PE;IN-MN-SE;IN-MN-TA;IN-MN-TE;IN-MN-TH
-Jerdon's Bushchat,IN-BR;IN-WB;IN-SK;IN-NL;IN-ML;IN-AR;IN-MN-UK;IN-MN-WI;IN-MN-KN;IN-MN-CD;IN-MN-CC;IN-MN-EI;IN-MN-JI;IN-MN-KK;IN-MN-KM;IN-MN-NO;IN-MN-PE;IN-MN-SE;IN-MN-TA;IN-MN-TE;IN-MN-TH
+Jerdon's Bushchat,IN-BR;IN-WB;IN-SK;IN-NL;IN-ML;IN-AR;IN-MN-UK;IN-MN-WI;IN-MN-KN;IN-MN-CD;IN-MN-CC;IN-MN-EI;IN-MN-JI;IN-MN-KK;IN-MN-KM;IN-MN-NO;IN-MN-PE;IN-MN-SE;IN-MN-TA;IN-MN-TE;IN-MN-TH;IN-AS-KK;IN-AS-DB;IN-AS-SS;IN-AS-CR;IN-AS-BO;IN-AS-GP;IN-AS-BA;IN-AS-BK;IN-AS-NL;IN-AS-KP;IN-AS-KM;IN-AS-DA;IN-AS-UD;IN-AS-MA;IN-AS-WK;IN-AS-HO;IN-AS-NC;IN-AS-CA;IN-AS-HA;IN-AS-KR;IN-UP-LK;IN-AS-SI;IN-AS-CH;IN-AS-LA;IN-AS-MJ;IN-AS-JO;IN-AS-BI;IN-AS-GG;IN-AS-KA;IN-AS-SO
 White-naped Tit,IN-MH;IN-MP
 Sind Woodpecker,IN-PB
 Slender-billed Vulture,IN-BR
@@ -22,7 +22,7 @@ Western Tragopan,IN-HP-KA
 White-crowned Penduline-Tit,IN-DL
 Pale-capped Pigeon,IN-ML
 Broad-tailed Grassbird,IN-GA
-Golden-headed Cisticola,IN-AP;IN-OR,IN-MP;IN-CT
+Golden-headed Cisticola,IN-AP;IN-OR;IN-MP;IN-CT
 Brown Hornbill,IN-AS-GG
 Great Eared-Nightjar,IN-KA;IN-TS;IN-AP;IN-WB
 Great Slaty Woodpecker,IN-BR
@@ -30,3 +30,4 @@ Grey-crowned Prinia,IN-UP
 Marsh Babbler,IN-AS-KM
 Cachar Bulbul,IN-ML-WK
 Rufous-vented Grass Babbler,IN-DL
+Green Avadavat,IN-MP;IN-MH;IN-GJ
