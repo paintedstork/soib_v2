@@ -1,6 +1,9 @@
 EnglishName,MinPop,MaxPop,Largest SubPop,Min Breeding Pop Percent,Max Breeding Pop Percent,Male Ratio,Year of Estimation,Source
-Dalmatian Pelican,6000,9000,NA,.67,.67,0.5,2017;BirdLife
-Indian Spotted Eagle,10000,10000,NA,1,1,0.5,2023,BirdLife
+Andaman Serpent-Eagle,1300,1700,999,0.7,0.8,0.5,0.5,2021,Manchi et al. 2021
+Beach Thick-knee,100,3000,NA,1,1,0.4,2021,BirdLife
+Mrs. Hume's Pheasant,4000,4000,999,0.67,.67,0.5,2002,Choudhury 2002
+Dalmatian Pelican,6000,9000,NA,.67,.67,0.5,2017,BirdLife
+Indian Spotted Eagle,9999,9999,NA,1,1,0.5,2023,BirdLife
 Greater Adjutant,1160,1260,999,1,1,0.5,2023,BirdLife
 Lesser Adjutant,2000,5000,NA,1,1,0.5,2023,BirdLife
 Grey-crowned Prinia,1200,3000,2000,1,1,0.5,2025,BirdLife
@@ -10,9 +13,7 @@ Asian Houbara,3000,3500,3250,0.8,0.8,0.5,2016,Allison (2014)
 Marbled Duck,50,150,90,0.75,0.75,0.5,2026,SoIB WPE
 Sociable Lapwing,70,500,180,0.9,0.9,0.5,2026,SoIB WPE
 Grey Plover,1250,8250,3200,0.9,0.9,0.5,2026,SoIB WPE
-Bar-tailed Godwit,1350,7500,3150,0.67,0.67,0.5,2026,SoIB WPE
 Eurasian Oystercatcher,2500,2500,2500,0.8,0.8,0.5,2026,SoIB WPE
-Broad-billed Sandpiper,500,1000,700,0.75,0.75,0.5,2026,SoIB WPE
 Great Knot,1450,4400,2500,1,1,0.5,2026,SoIB WPE
 Great Slaty Woodpecker,3000,21000,999,0.8,0.8,0.5,2008,Lammertink et al. 2008;BirdLife
 Black-necked Crane,65,75,65,1,1,0.5,2017,Mahar et al. 2017;BNHS
@@ -20,7 +21,6 @@ Slender-billed Babbler,2800,6600,1000,1,1,0.5,2006,BirdLife
 Pallas's Fish-Eagle,1000,2499,1580,1,1,0.5,2016,BirdLife
 Indian Grassbird,2000,6000,1000,1,1,0.5,2018,BirdLife
 Black-breasted Parrotbill,1000,4000,1000,1,1,0.5,2023,BirdLife
-Green Munia,6000,15000,1200,1,1,0.5,2000,BirdLife
 Finn's Weaver,250,999,490,1,1,0.5,2017,BirdLife
 Saker Falcon,500,2500,NA,1,1,0.5,2026,Assumption
 White-browed Bushchat,2400,14000,5800,1,1,0.5,2025,BirdLife
@@ -82,3 +82,5 @@ Long-billed Bush Warbler,NA,NA,NA,NA,NA,NA,NA,Dummy Row
 Mountain Hawk-Eagle,NA,NA,NA,NA,NA,NA,NA,Dummy Row
 Bearded Vulture,NA,NA,NA,NA,NA,NA,NA,Dummy Row
 Cinereous Vulture,NA,NA,NA,NA,NA,NA,NA,Dummy Row
+Nicobar Megapode,NA,NA,NA,NA,NA,NA,NA,Dummy Row
+Pale-capped Pigeon,NA,NA,NA,NA,NA,NA,NA,Dummy Row
