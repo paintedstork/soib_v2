@@ -144,6 +144,17 @@ india_boundary <- sf::st_make_valid(
   india_boundary
 )
 
+# Identify grids intersecting India's outer boundary.
+# These will receive a separate region-based test.
+
+india_outer_boundary <- sf::st_boundary(india_boundary)
+
+boundary_grids <- sf::st_filter(
+  grid_polygons,
+  india_outer_boundary,
+  .predicate = sf::st_intersects
+)
+
 # ------------------------------------------------------------
 # 4. Resolve one state or district code to its polygon
 # ------------------------------------------------------------
@@ -196,7 +207,7 @@ get_region_geometry <- function(code) {
 # A grid extending into a non-configured region within India
 # will NOT qualify.
 
-get_grids_inside_geometry <- function(target_geometry) {
+get_grids_inside_geometry_old <- function(target_geometry) {
   
   # Restrict the test to grids intersecting the configured
   # exclusion regions.
@@ -258,6 +269,137 @@ get_grids_inside_geometry <- function(target_geometry) {
     dplyr::distinct()
 }
 
+get_grids_inside_geometry <- function(
+    target_geometry,
+    configured_district_codes
+) {
+  
+  # Find grids intersecting configured exclusion regions.
+  candidates <- sf::st_filter(
+    grid_polygons,
+    target_geometry,
+    .predicate = sf::st_intersects
+  )
+  
+  if (nrow(candidates) == 0) {
+    return(data.frame(
+      GridResolution = numeric(),
+      GridID = character()
+    ))
+  }
+  
+  # Identify which candidates intersect India's outer boundary.
+  boundary_ids <- boundary_grids %>%
+    sf::st_drop_geometry() %>%
+    dplyr::select(GridResolution, GridID)
+  
+  # ----------------------------------------------------------
+  # A. Ordinary grids: retain existing algorithm
+  # ----------------------------------------------------------
+  
+  ordinary_candidates <- candidates %>%
+    dplyr::anti_join(
+      boundary_ids,
+      by = c("GridResolution", "GridID")
+    )
+  
+  ordinary_result <- data.frame(
+    GridResolution = numeric(),
+    GridID = character()
+  )
+  
+  if (nrow(ordinary_candidates) > 0) {
+    
+    candidates_inside_india <- sf::st_intersection(
+      ordinary_candidates,
+      sf::st_sf(geometry = india_boundary)
+    )
+    
+    candidates_inside_india <- candidates_inside_india[
+      !sf::st_is_empty(candidates_inside_india),
+    ]
+    
+    if (nrow(candidates_inside_india) > 0) {
+      
+      fully_covered <- lengths(
+        sf::st_covered_by(
+          candidates_inside_india,
+          target_geometry
+        )
+      ) > 0
+      
+      ordinary_result <- candidates_inside_india %>%
+        dplyr::filter(fully_covered) %>%
+        sf::st_drop_geometry() %>%
+        dplyr::transmute(
+          GridResolution = as.numeric(GridResolution),
+          GridID = as.character(GridID)
+        ) %>%
+        dplyr::distinct()
+    }
+  }
+  
+  # ----------------------------------------------------------
+  # B. Boundary grids: check all Indian districts intersected
+  # ----------------------------------------------------------
+  
+  boundary_candidates <- candidates %>%
+    dplyr::semi_join(
+      boundary_ids,
+      by = c("GridResolution", "GridID")
+    )
+  
+  boundary_result <- data.frame(
+    GridResolution = numeric(),
+    GridID = character()
+  )
+  
+  if (nrow(boundary_candidates) > 0) {
+    
+    # Find the Indian districts with positive-area overlap
+    # with each boundary grid.
+    grid_region_overlaps <- sf::st_intersection(
+      boundary_candidates %>%
+        dplyr::select(GridResolution, GridID),
+      
+      region_polygons %>%
+        dplyr::select(COUNTY_)
+    )
+    
+    grid_region_overlaps <- grid_region_overlaps %>%
+      dplyr::mutate(
+        OverlapArea = as.numeric(sf::st_area(geometry))
+      ) %>%
+      dplyr::filter(OverlapArea > 0)
+    
+    # A boundary grid qualifies only if every Indian district
+    # it overlaps is configured for exclusion.
+    boundary_result <- grid_region_overlaps %>%
+      sf::st_drop_geometry() %>%
+      dplyr::group_by(GridResolution, GridID) %>%
+      dplyr::summarise(
+        AllRegionsConfigured = all(
+          COUNTY_ %in% configured_district_codes
+        ),
+        .groups = "drop"
+      ) %>%
+      dplyr::filter(AllRegionsConfigured) %>%
+      dplyr::transmute(
+        GridResolution = as.numeric(GridResolution),
+        GridID = as.character(GridID)
+      )
+  }
+  
+  # Combine both sets of qualifying grids.
+  dplyr::bind_rows(
+    ordinary_result,
+    boundary_result
+  ) %>%
+    dplyr::distinct(
+      GridResolution,
+      GridID
+    )
+}
 # ------------------------------------------------------------
 # 6. Public helper called by aoo.R
 # ------------------------------------------------------------
@@ -287,6 +429,17 @@ get_expert_absence_grids <- function() {
     region_codes <- unique(trimws(region_codes))
     region_codes <- region_codes[nzchar(region_codes)]
     
+    # Expand state codes into their constituent district codes.
+    # District codes listed individually are retained as well.
+    
+    configured_district_codes <- region_polygons %>%
+      dplyr::filter(
+        STATE_C %in% region_codes |
+          COUNTY_ %in% region_codes
+      ) %>%
+      dplyr::pull(COUNTY_) %>%
+      unique()
+    
     if (length(region_codes) == 0) {
       next
     }
@@ -308,8 +461,9 @@ get_expert_absence_grids <- function() {
     
     # Find all qualifying grids at 4 km and 8 km.
     species_grids <- get_grids_inside_geometry(
-      combined_geometry
-    )
+      combined_geometry,
+      configured_district_codes
+    )    
     
     if (nrow(species_grids) > 0) {
       

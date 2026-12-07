@@ -9,16 +9,6 @@ datapath   <- "00_data"
 
 source(file.path(scriptpath, "config.R"))
 
-test_species <- c (
-  "Jerdon's Babbler",
-  "Marsh Babbler",
-  "Black-breasted Parrotbill",
-  "Jerdon's Bushchat",
-  "Slender-billed Babbler",
-  "Finn's Weaver",
-  "Nilgiri Pipit",
-  "Swamp Grass Babbler",
-  "Rufous-vented Grass Babbler")
 
 sensitive_species <- c ("Sarus Crane",
                         "Finn's Weaver",
@@ -34,6 +24,14 @@ sensitive_species <- c ("Sarus Crane",
                         "Yellow-breasted Bunting")
 
 test_species <- sensitive_species
+test_species <- c ("Finn's Weaver",
+                   "Green Avadavat")
+test_species <- c (
+  "Finn's Weaver",
+  "Jerdon's Bushchat",
+  "Slender-billed Babbler"
+)
+
 # -----------------------------
 # LOAD DATA
 # -----------------------------
@@ -443,7 +441,7 @@ plot3Maps <- function(sp,
 # -----------------------------
 
 AOO <- AOO %>%
-  dplyr::filter(MaxAOO < 30000)
+  dplyr::filter(MaxAOO < 3000000)
 
 species <- AOO$Species
 species <- EOO$Species

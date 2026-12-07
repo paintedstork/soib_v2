@@ -29,13 +29,9 @@ test_species <- c (
 )
 
 test_species <- c (
-"Finn's Weaver",
-"Saker Falcon",
-"Great Indian Bustard",
-"Black-breasted Parrotbill",
-"Jerdon's Bushchat",
-"Nilgiri Pipit",
-"Grey-crowned Prinia"
+  "Finn's Weaver",
+  "Jerdon's Bushchat",
+  "Slender-billed Babbler"
 )
 
 scriptpath <- "00_scripts/iucn/"
@@ -1235,7 +1231,7 @@ AOO_table <- AOOEstimates %>%
                       # Select only the required columns
                       dplyr::select(Species, 
                                 MinAOO, MaxAOO, 
-                                MinEstimate_2km, 
+                                MinEstimate_2km,
                                 GridIDs_P_2km, GridIDs_P_4km, GridIDs_P_8km,
                                 GridIDs_U_2km, GridIDs_U_4km, GridIDs_U_8km) %>%
                       distinct_all()
